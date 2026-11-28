@@ -55,6 +55,7 @@ Python (pengganti ESP32)  <--MQTT-->  Mosquitto (localhost:1883)  <--MQTT-->  No
 
 - Screenshot dashboard: `docs/dashboard.png`
 - Video demo (maks. 60 detik): `docs/demo.mp4`
+Link Google Drive : https://drive.google.com/file/d/1gO7BmyF_kupJMndC9N642xQQ9NW7vkZV/view?usp=drivesdk
 
 ## Catatan
 
