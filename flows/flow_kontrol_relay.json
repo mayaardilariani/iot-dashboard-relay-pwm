@@ -1,0 +1,323 @@
+[
+    {
+        "id": "p10_tab",
+        "type": "tab",
+        "label": "P10 Kontrol Relay & Suhu",
+        "disabled": false,
+        "info": "Proyek Mini Pertemuan 10 - NIM 2410020050"
+    },
+    {
+        "id": "p10_in_suhu",
+        "type": "mqtt in",
+        "z": "p10_tab",
+        "name": "Suhu (mqtt in)",
+        "topic": "iot/2410020050/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "p10_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "p10_parse"
+            ]
+        ]
+    },
+    {
+        "id": "p10_parse",
+        "type": "function",
+        "z": "p10_tab",
+        "name": "Parse Float",
+        "func": "var v = parseFloat(msg.payload);\nif (isNaN(v)) { return null; }\nmsg.payload = v;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 100,
+        "wires": [
+            [
+                "p10_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "p10_gauge",
+        "type": "ui_gauge",
+        "z": "p10_tab",
+        "name": "Suhu",
+        "group": "p10_grp_mon",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 600,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "p10_switch",
+        "type": "ui_switch",
+        "z": "p10_tab",
+        "name": "Relay (GPIO 26)",
+        "label": "Relay",
+        "tooltip": "ON / OFF relay",
+        "group": "p10_grp_ctl",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410020050/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "p10_out_relay"
+            ]
+        ]
+    },
+    {
+        "id": "p10_out_relay",
+        "type": "mqtt out",
+        "z": "p10_tab",
+        "name": "Perintah Relay",
+        "topic": "iot/2410020050/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "p10_broker",
+        "x": 420,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "p10_slider",
+        "type": "ui_slider",
+        "z": "p10_tab",
+        "name": "PWM (GPIO 2)",
+        "label": "PWM LED",
+        "tooltip": "Kecerahan LED 0-255",
+        "group": "p10_grp_ctl",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "iot/2410020050/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "className": "",
+        "x": 190,
+        "y": 280,
+        "wires": [
+            [
+                "p10_out_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "p10_out_pwm",
+        "type": "mqtt out",
+        "z": "p10_tab",
+        "name": "Perintah PWM",
+        "topic": "iot/2410020050/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "p10_broker",
+        "x": 420,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "p10_in_st_relay",
+        "type": "mqtt in",
+        "z": "p10_tab",
+        "name": "Status Relay (feedback)",
+        "topic": "iot/2410020050/status/relay",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "p10_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 380,
+        "wires": [
+            [
+                "p10_txt_relay",
+                "p10_switch"
+            ]
+        ]
+    },
+    {
+        "id": "p10_txt_relay",
+        "type": "ui_text",
+        "z": "p10_tab",
+        "group": "p10_grp_ctl",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Status Relay",
+        "label": "Status Relay",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 450,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "p10_in_st_pwm",
+        "type": "mqtt in",
+        "z": "p10_tab",
+        "name": "Status PWM (feedback)",
+        "topic": "iot/2410020050/status/pwm",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "p10_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 440,
+        "wires": [
+            [
+                "p10_txt_pwm",
+                "p10_to_num"
+            ]
+        ]
+    },
+    {
+        "id": "p10_txt_pwm",
+        "type": "ui_text",
+        "z": "p10_tab",
+        "group": "p10_grp_ctl",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "Status PWM",
+        "label": "Nilai PWM",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 450,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "p10_to_num",
+        "type": "function",
+        "z": "p10_tab",
+        "name": "ke Angka",
+        "func": "var v = parseInt(msg.payload, 10);\nif (isNaN(v)) { return null; }\nmsg.payload = v;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 490,
+        "wires": [
+            [
+                "p10_slider"
+            ]
+        ]
+    },
+    {
+        "id": "p10_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Lokal (P10)",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "NodeRED-P10-2410020050",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "p10_grp_mon",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "p10_ui_tab",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "p10_grp_ctl",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "p10_ui_tab",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "p10_ui_tab",
+        "type": "ui_tab",
+        "name": "IoT Dashboard",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d2e36687edf5b919",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
